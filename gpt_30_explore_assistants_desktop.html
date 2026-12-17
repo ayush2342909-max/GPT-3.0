@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gpt 30 — Explore Assistants</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#BE123C',
+        'success': '#006A61',
+        'warning': '#9B4500',
+        'light-primary': '#95002A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE123C',
+        'light-on-primary-container': '#FFD0D2',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#532200',
+        'light-tertiary': '#00524B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9EF2E6',
+        'light-on-tertiary-container': '#003732',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#271718',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#F0D3D4',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F0',
+        'light-surface-container': '#FFE9E9',
+        'light-surface-container-high': '#FFE1E2',
+        'light-surface-container-highest': '#F9DCDC',
+        'light-on-surface': '#271718',
+        'light-surface-variant': '#FFDADB',
+        'light-on-surface-variant': '#5B4041',
+        'light-outline': '#8F6F70',
+        'light-outline-variant': '#E3BDBF',
+        'light-inverse-surface': '#3E2C2D',
+        'light-inverse-on-surface': '#FFEDEC',
+        'light-inverse-primary': '#FFB2B7',
+        'dark-primary': '#FFB2B7',
+        'dark-on-primary': '#67001B',
+        'dark-primary-container': '#BE123C',
+        'dark-on-primary-container': '#FFD0D2',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#763300',
+        'dark-on-secondary-container': '#FFDBCA',
+        'dark-tertiary': '#82D5CA',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#005049',
+        'dark-on-tertiary-container': '#9EF2E6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1E0F10',
+        'dark-on-background': '#F9DCDC',
+        'dark-surface': '#1E0F10',
+        'dark-surface-dim': '#180A0B',
+        'dark-surface-bright': '#473435',
+        'dark-surface-container-lowest': '#180A0B',
+        'dark-surface-container-low': '#271718',
+        'dark-surface-container': '#2B1B1C',
+        'dark-surface-container-high': '#372626',
+        'dark-surface-container-highest': '#423031',
+        'dark-on-surface': '#F9DCDC',
+        'dark-surface-variant': '#5B4041',
+        'dark-on-surface-variant': '#E3BDBF',
+        'dark-outline': '#AA888A',
+        'dark-outline-variant': '#5B4041',
+        'dark-inverse-surface': '#F9DCDC',
+        'dark-inverse-on-surface': '#3E2C2D',
+        'dark-inverse-primary': '#BB0F3A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-[260px_1fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside class="min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            </div>
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Gpt 30</span>
+          </div>
+          <a href="../chat-workspace/ChatWorkspace.html" aria-label="New chat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_square</span>
+          </a>
+        </div>
+
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../chat-workspace/ChatWorkspace.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble</span>
+            <span data-design-text-token="label-lg">Chat</span>
+          </a>
+          <a href="../explore-assistants/ExploreAssistants.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md bg-light-surface-container-high text-light-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Explore Assistants</span>
+          </a>
+          <a href="../live-voice-mode/LiveVoiceMode.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+            <span data-design-text-token="label-lg">Live Voice</span>
+          </a>
+          <a href="../settings-memory/SettingsMemory.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Settings &amp; Memory</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-3 font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Today</span>
+            <a href="../chat-workspace/ChatWorkspace.html" class="text-left px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-body-sm truncate transition-colors duration-state-change">
+              Q3 Launch Brief &amp; Pricing
+            </a>
+            <a href="../chat-workspace/ChatWorkspace.html" class="text-left px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-body-sm truncate transition-colors duration-state-change">
+              FastAPI Rate Limiter Middleware
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="../settings-memory/SettingsMemory.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-lg hover:bg-light-surface-container transition-colors duration-state-change">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZfPKIHMiIpW5yB4GWI7q1lUzR-jS-nCnaZGssrQpQBn_aiu-mzOE_6md8-UUCJSjBtqfok9u2aMjySW3-aNxRphRBwWBTH2WTxDGbrTknPZzsDPm2BRP0KHHpZw6BibjvUyPCWe5-jLw8ewQ3G05uA2tLFRw8L7yz1BJ_CNzyLMlMDCpSY5rOP4kRaNlH7R9a1thpXmdKDaaLhyKXXJ81M09Eadblsa4ml5TbhD5apGHeEQ" alt="Elena Vance" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-body text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Elena Vance</span>
+          <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Gpt 30 Plus</span>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">more_horiz</span>
+      </a>
+    </aside>
+
+    <!-- Main Explore Content -->
+    <main class="min-h-[1024px] bg-light-surface p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xl">
+        <!-- Header -->
+        <header class="flex items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Explore custom assistants</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Specialized versions of Gpt 30 tuned with custom instructions, tools, and domain knowledge.
+            </p>
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Create assistant</span>
+          </button>
+        </header>
+
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center max-w-xl">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+            <input id="assistant-search" type="search" placeholder="Search writing, coding, data analysis, research..." class="w-full pl-11 pr-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Assistant categories">
+            <button type="button" data-cat="all" class="cat-tab px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md">Featured</button>
+            <button type="button" data-cat="coding" class="cat-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">Coding</button>
+            <button type="button" data-cat="writing" class="cat-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">Writing</button>
+            <button type="button" data-cat="research" class="cat-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">Research</button>
+            <button type="button" data-cat="productivity" class="cat-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface">Productivity</button>
+          </div>
+        </div>
+
+        <!-- Assistants Grid -->
+        <section aria-label="Featured assistants" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <a href="../chat-workspace/ChatWorkspace.html" data-category="coding" class="assistant-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">code</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Staff Code Architect</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">By Gpt 30 Team · 4.9 ★ · 142k chats</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Reviews system architecture, writes production FastAPI and TypeScript tests, and traces concurrency bottlenecks.
+                </p>
+              </div>
+            </div>
+          </a>
+
+          <a href="../chat-workspace/ChatWorkspace.html" data-category="productivity" class="assistant-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">rocket_launch</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Launch Strategist</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">By Elena Vance · 4.8 ★ · 28k chats</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Turns rough product roadmaps into crisp pricing matrices, launch briefs, and executive positioning decks.
+                </p>
+              </div>
+            </div>
+          </a>
+
+          <a href="../chat-workspace/ChatWorkspace.html" data-category="research" class="assistant-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">science</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Deep Research Analyst</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">By Gpt 30 Team · 4.9 ★ · 96k chats</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Synthesizes peer-reviewed papers, financial filings, and live web sources with inline verifiable citations.
+                </p>
+              </div>
+            </div>
+          </a>
+
+          <a href="../chat-workspace/ChatWorkspace.html" data-category="writing" class="assistant-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-light-surface-container-high text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">edit_note</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Editorial Copy Chief</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">By Atelier Guild · 4.7 ★ · 54k chats</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Sharpens memos, release notes, and landing copy while stripping filler and preserving your brand voice.
+                </p>
+              </div>
+            </div>
+          </a>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('assistant-search');
+      const cards = document.querySelectorAll('.assistant-card');
+      const tabs = document.querySelectorAll('.cat-tab');
+      let currentCat = 'all';
+
+      function filterCards() {
+        const q = (searchInput.value || '').toLowerCase();
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const text = card.textContent.toLowerCase();
+          const matchCat = currentCat === 'all' || cat === currentCat;
+          const matchQuery = !q || text.includes(q);
+          if (matchCat && matchQuery) card.removeAttribute('hidden');
+          else card.setAttribute('hidden', '');
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentCat = tab.getAttribute('data-cat');
+          tabs.forEach((t) => {
+            t.className = 'cat-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-label-md hover:text-light-on-surface';
+          });
+          tab.className = 'cat-tab px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md';
+          filterCards();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', filterCards);
+    })();
+  </script>
+
+
+</body></html>
